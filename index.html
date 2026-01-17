@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Travel - การเดินทางที่เหนือกว่า</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* ================= VARIABLES & RESET ================= */
+        :root {
+            /* Light Theme */
+            --bg-body: #fdfbf7;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-card: #ffffff;
+            --text-main: #4a3b32;
+            --text-light: #6d5e54;
+            --accent: #f0932b;
+            --accent-hover: #d37d1d;
+            --border: rgba(74, 59, 50, 0.1);
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --hero-overlay: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --bg-body: #1a1613;
+            --bg-glass: rgba(30, 25, 20, 0.8);
+            --bg-card: #2c241b;
+            --text-main: #e6dace;
+            --text-light: #b0a399;
+            --accent: #ffaa4c;
+            --accent-hover: #ffbe76;
+            --border: rgba(230, 218, 206, 0.1);
+            --shadow: 0 10px 30px rgba(0,0,0,0.4);
+            --hero-overlay: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, #1a1613 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.4s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ================= UTILITIES & ANIMATIONS ================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.4);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(240, 147, 43, 0.6);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Scroll Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= HEADER / NAVBAR ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: 0.4s;
+        }
+
+        header.scrolled {
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent);
+            transition: 0.3s;
+        }
+
+        .nav-link:hover::after { width: 100%; }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: 2px solid var(--border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=2021&q=80') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--hero-overlay);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* ================= SERVICES ================= */
+        .services {
+            padding: 100px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 0%;
+            background: var(--accent);
+            z-index: -1;
+            transition: 0.4s ease;
+            opacity: 0.1;
+        }
+
+        .service-card:hover::before { height: 100%; }
+        .service-card:hover { transform: translateY(-10px); }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 { margin-bottom: 15px; }
+        .service-card p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* ================= PROMOTIONS (Cards) ================= */
+        .promotions {
+            padding: 100px 0;
+            background: var(--bg-glass); /* Subtle diff */
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .promo-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .promo-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .promo-card:hover .promo-img { transform: scale(1.1); }
+        .img-wrapper { overflow: hidden; position: relative; }
+
+        .price-tag {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .promo-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .promo-content h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        
+        .promo-features {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        
+        .promo-features li {
+            list-style: disc;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .btn-full {
+            margin-top: auto;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ================= SPECIAL DEALS (Big Cards) ================= */
+        .special-deal {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 80px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: var(--bg-card);
+        }
+
+        .special-deal:nth-child(even) { flex-direction: row-reverse; }
+
+        .special-img {
+            flex: 1 1 500px;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .special-content {
+            flex: 1 1 400px;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .special-content h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .special-price { font-size: 2rem; color: var(--accent); font-weight: bold; margin-bottom: 20px; }
+
+        /* ================= TESTIMONIALS ================= */
+        .testimonials {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testi-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .testi-quote { font-size: 3rem; color: var(--accent); opacity: 0.3; position: absolute; top: 20px; left: 20px; }
+        
+        .testi-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin: 20px 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .user-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .stars { color: #f1c40f; margin-top: 5px; }
+
+        /* ================= BOOKING MODAL ================= */
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .modal.active { opacity: 1; pointer-events: auto; }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: scale(0.8);
+            transition: 0.3s;
+        }
+
+        .modal.active .modal-content { transform: scale(1); }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-body);
+            color: var(--text-main);
+            outline: none;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #2c241b;
+            color: #e6dace;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer h3 { color: var(--accent); margin-bottom: 20px; }
+        .footer p, .footer li { color: #b0a399; margin-bottom: 10px; }
+        .footer i { width: 25px; color: var(--accent); }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-menu { display: none; } /* Hide menu for simplicity in this demo */
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header id="header">
+        <div class="container nav-container">
+            <div class="logo">Wander<span>lust</span></div>
+            <ul class="nav-menu">
+                <li><a href="#hero" class="nav-link" data-key="home">หน้าแรก</a></li>
+                <li><a href="#services" class="nav-link" data-key="services">บริการ</a></li>
+                <li><a href="#promotions" class="nav-link" data-key="promotions">โปรโมชั่น</a></li>
+                <li><a href="#contact" class="nav-link" data-key="contact">ติดต่อ</a></li>
+            </ul>
+            <div class="controls">
+                <button class="icon-btn" id="lang-btn">EN</button>
+                <button class="icon-btn" id="theme-btn"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-content reveal">
+            <h1 data-key="hero_title">ถึงเวลาผจญภัย<br>ครั้งถัดไป</h1>
+            <p data-key="hero_subtitle">ให้เราช่วยวางแผนการเดินทางในฝันของคุณ</p>
+            <button class="btn open-booking" data-key="book_now">จองเลย</button>
+        </div>
+    </section>
+
+    <section class="services container" id="services">
+        <h2 class="section-title reveal" data-key="services_title">เราจะจัดการทริปให้คุณเอง</h2>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <i class="fas fa-plane service-icon"></i>
+                <h3 data-key="svc_flight">การจองเที่ยวบิน</h3>
+                <p data-key="svc_flight_desc">เปรียบเทียบราคาและจัดการจองเที่ยวบินที่ดีที่สุดสำหรับคุณ</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fas fa-camera-retro service-icon"></i>
+                <h3 data-key="svc_activities">ทัวร์และกิจกรรม</h3>
+                <p data-key="svc_activities_desc">ค้นหากิจกรรมสุดพิเศษในท้องถิ่นที่คุณไม่ควรพลาด</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fas fa-shuttle-van service-icon"></i>
+                <h3 data-key="svc_transfer">รถรับส่งสนามบิน</h3>
+                <p data-key="svc_transfer_desc">บริการรับส่งที่ปลอดภัย สะดวกสบาย ตรงเวลา</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fas fa-hotel service-icon"></i>
+                <h3 data-key="svc_hotel">การจองโรงแรม</h3>
+                <p data-key="svc_hotel_desc">คัดสรรที่พักคุณภาพดีที่สุดในราคาที่คุณพึงพอใจ</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="promotions" id="promotions">
+        <div class="container">
+            <h2 class="section-title reveal" data-key="promo_title">โปรโมชั่นดีลฤดูร้อน</h2>
+            
+            <div class="promo-grid">
+                <div class="promo-card reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Couple" class="promo-img">
+                        <span class="price-tag">฿45,000</span>
+                    </div>
+                    <div class="promo-content">
+                        <h3 data-key="promo_romantic">ปลีกตัวไปพักสุดโรแมนติก</h3>
+                        <ul class="promo-features">
+                            <li data-key="feat_flight">ค่าตั๋วเครื่องบินไป-กลับ</li>
+                            <li data-key="feat_hotel_couple">4 วัน 3 คืน ห้องพักคู่</li>
+                            <li data-key="feat_spa">สปาและนวด</li>
+                        </ul>
+                        <button class="btn btn-full open-booking" data-key="book_now">จองตอนนี้</button>
+                    </div>
+                </div>
+
+                <div class="promo-card reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Camping" class="promo-img">
+                        <span class="price-tag">฿90,000</span>
+                    </div>
+                    <div class="promo-content">
+                        <h3 data-key="promo_family">การพักผ่อนเป็นครอบครัว</h3>
+                        <ul class="promo-features">
+                            <li data-key="feat_flight">ค่าตั๋วเครื่องบินไป-กลับ</li>
+                            <li data-key="feat_hotel_family">4 วัน 3 คืน ห้องสวีทครอบครัว</li>
+                            <li data-key="feat_activity">ทัวร์ธรรมชาติพร้อมไกด์</li>
+                        </ul>
+                        <button class="btn btn-full open-booking" data-key="book_now">จองตอนนี้</button>
+                    </div>
+                </div>
+
+                <div class="promo-card reveal">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1368&q=80" alt="Nature" class="promo-img">
+                        <span class="price-tag">฿30,000</span>
+                    </div>
+                    <div class="promo-content">
+                        <h3 data-key="promo_nature">หลบหนีไปหาธรรมชาติ</h3>
+                        <ul class="promo-features">
+                            <li data-key="feat_flight">ค่าตั๋วเครื่องบินไป-กลับ</li>
+                            <li data-key="feat_hotel_std">4 วัน 3 คืน ห้องพักคู่</li>
+                            <li data-key="feat_drink">เครื่องดื่มต้อนรับ</li>
+                        </ul>
+                        <button class="btn btn-full open-booking" data-key="book_now">จองตอนนี้</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="padding: 50px 20px;">
+        <div class="special-deal reveal">
+            <div class="special-img" style="background-image: url('https://www.manitawedding.com/wp-content/uploads/2022/11/8-%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B9%83%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%95%E0%B9%88%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9D%E0%B8%A3%E0%B8%B1%E0%B9%88%E0%B8%87-1.jpg');"></div>
+            <div class="special-content">
+                <h2 data-key="deal_wedding">การจัดงานแต่งงาน</h2>
+                <p data-key="deal_wedding_desc">เนรมิตวันสำคัญของคุณให้เป็นความทรงจำที่งดงามที่สุดท่ามกลางบรรยากาศธรรมชาติ</p>
+                <br>
+                <ul>
+                    <li><i class="fas fa-check"></i> ตั๋วเครื่องบิน 30 ที่นั่ง</li>
+                    <li><i class="fas fa-check"></i> รองรับแขกสูงสุด 300 ท่าน</li>
+                </ul>
+                <br>
+                <div class="special-price">฿1,500,000</div>
+                <button class="btn open-booking" data-key="book_now">จองตอนนี้</button>
+            </div>
+        </div>
+
+        <div class="special-deal reveal">
+            <div class="special-img" style="background-image: url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');"></div>
+            <div class="special-content">
+                <h2 data-key="deal_aurora">ดูแสงเหนือ</h2>
+                <p data-key="deal_aurora_desc">สัมผัสปรากฏการณ์ธรรมชาติที่สวยงามที่สุดในชีวิต พร้อมที่พักบ้านกระจกชมวิว</p>
+                <br>
+                <div class="special-price">฿110,000</div>
+                <button class="btn open-booking" data-key="book_now">จองตอนนี้</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials container">
+        <h2 class="section-title reveal" data-key="testi_title">นักท่องเที่ยวคนโปรดของเรา</h2>
+        <div class="testi-grid">
+            <div class="testi-card reveal">
+                <i class="fas fa-quote-right testi-quote"></i>
+                <h3>มันจึ้งงงงง</h3>
+                <p class="testi-text">"สนุกมากกกกกกกกมากแม่ วางแผนให้ดีมาก"</p>
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="user-img">
+                    <div>
+                        <strong>นิธิ ส่งเสริม</strong><br>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal">
+                <i class="fas fa-quote-right testi-quote"></i>
+                <h3>ดีเริ่ดเลย</h3>
+                <p class="testi-text">"บริการประทับใจมาก ไม่ต้องกังวลเรื่องการเดินทางเลย"</p>
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="user-img">
+                    <div>
+                        <strong>จริญญา เพิ่มพูน</strong><br>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal">
+                <i class="fas fa-quote-right testi-quote"></i>
+                <h3>ประทับใจเว่อ</h3>
+                <p class="testi-text">"ค่าเริ่ดเลยหล่ะ คุ้มค่ากับราคาที่จ่ายไปสุดๆ"</p>
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="user-img">
+                    <div>
+                        <strong>นารี เก่งกล้า</strong><br>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 data-key="contact_title">ที่อยู่</h3>
+                    <p>123 ถ.ชาตะผดุง<br>จังหวัดขอนแก่น</p>
+                </div>
+                <div class="footer-col">
+                    <h3 data-key="contact_info">ติดต่อ</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 012-345-6789</li>
+                        <li><i class="fas fa-envelope"></i> hello@reallygreatsite.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-key="contact_hours">ชั่วโมงทำงาน</h3>
+                    <ul>
+                        <li data-key="mon">จันทร์: 08.00 – 19.00 น.</li>
+                        <li data-key="tue">อังคาร: 08.00 – 17.00 น.</li>
+                        <li data-key="wed">พุธ: 08.00 – 17.00 น.</li>
+                        <li data-key="thu">พฤหัสบดี: 08.00 – 19.00 น.</li>
+                        <li data-key="fri">ศุกร์: 08.00 – 17.00 น.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Wanderlust Travel Agency. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 style="margin-bottom: 20px; text-align: center;" data-key="book_now">จองเลย</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label data-key="form_name">ชื่อ-นามสกุล</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label data-key="form_tel">เบอร์โทรศัพท์</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label data-key="form_package">แพ็คเกจที่สนใจ</label>
+                    <select>
+                        <option>Romantic Escape</option>
+                        <option>Family Camping</option>
+                        <option>Nature Escape</option>
+                        <option>Wedding</option>
+                        <option>Northern Lights</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;" data-key="btn_confirm">ยืนยันการจอง</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data for Translations
+        const langData = {
+            th: {
+                home: "หน้าแรก", services: "บริการ", promotions: "โปรโมชั่น", contact: "ติดต่อ",
+                hero_title: "ถึงเวลาผจญภัย<br>ครั้งถัดไป",
+                hero_subtitle: "ให้เราช่วยวางแผนการเดินทางในฝันของคุณ",
+                book_now: "จองเลย",
+                services_title: "เราจะจัดการทริปให้คุณเอง",
+                svc_flight: "การจองเที่ยวบิน", svc_flight_desc: "เปรียบเทียบราคาและจัดการจองเที่ยวบินที่ดีที่สุดสำหรับคุณ",
+                svc_activities: "ทัวร์และกิจกรรม", svc_activities_desc: "ค้นหากิจกรรมสุดพิเศษในท้องถิ่นที่คุณไม่ควรพลาด",
+                svc_transfer: "รถรับส่งสนามบิน", svc_transfer_desc: "บริการรับส่งที่ปลอดภัย สะดวกสบาย ตรงเวลา",
+                svc_hotel: "การจองโรงแรม", svc_hotel_desc: "คัดสรรที่พักคุณภาพดีที่สุดในราคาที่คุณพึงพอใจ",
+                promo_title: "โปรโมชั่นดีลฤดูร้อน",
+                promo_romantic: "ปลีกตัวไปพักสุดโรแมนติก", feat_flight: "ค่าตั๋วเครื่องบินไป-กลับ", feat_hotel_couple: "4 วัน 3 คืน ห้องพักคู่", feat_spa: "สปาและนวด",
+                promo_family: "การพักผ่อนเป็นครอบครัว", feat_hotel_family: "4 วัน 3 คืน ห้องพักสวีทครอบครัว", feat_activity: "ทัวร์ธรรมชาติพร้อมไกด์",
+                promo_nature: "หลบหนีไปหาธรรมชาติ", feat_hotel_std: "4 วัน 3 คืน ห้องพักคู่", feat_drink: "เครื่องดื่มต้อนรับ",
+                deal_wedding: "การจัดงานแต่งงาน", deal_wedding_desc: "เนรมิตวันสำคัญของคุณให้เป็นความทรงจำที่งดงามที่สุด",
+                deal_aurora: "ดูแสงเหนือ", deal_aurora_desc: "สัมผัสปรากฏการณ์ธรรมชาติที่สวยงามที่สุดในชีวิต",
+                testi_title: "นักท่องเที่ยวคนโปรดของเรา",
+                contact_title: "ที่อยู่", contact_info: "ติดต่อ", contact_hours: "ชั่วโมงทำงาน",
+                mon: "จันทร์: 08.00 – 19.00 น.", tue: "อังคาร: 08.00 – 17.00 น.", wed: "พุธ: 08.00 – 17.00 น.", thu: "พฤหัสบดี: 08.00 – 19.00 น.", fri: "ศุกร์: 08.00 – 17.00 น.",
+                form_name: "ชื่อ-นามสกุล", form_tel: "เบอร์โทรศัพท์", form_package: "แพ็คเกจที่สนใจ", btn_confirm: "ยืนยันการจอง"
+            },
+            en: {
+                home: "Home", services: "Services", promotions: "Promotions", contact: "Contact",
+                hero_title: "Time for your<br>Next Adventure",
+                hero_subtitle: "Let us plan the trip of your dreams for you.",
+                book_now: "Book Now",
+                services_title: "We'll Organize Your Trip",
+                svc_flight: "Flight Booking", svc_flight_desc: "Comparing prices and booking the best flights for you.",
+                svc_activities: "Tours & Activities", svc_activities_desc: "Discover exclusive local activities you shouldn't miss.",
+                svc_transfer: "Airport Transfer", svc_transfer_desc: "Safe, comfortable, and punctual transfer services.",
+                svc_hotel: "Hotel Booking", svc_hotel_desc: "Selecting the best quality accommodation at your preferred price.",
+                promo_title: "Summer Deals",
+                promo_romantic: "Romantic Escape", feat_flight: "Round-trip flights", feat_hotel_couple: "4 Days 3 Nights Couple Room", feat_spa: "Spa & Massage",
+                promo_family: "Family Vacation", feat_hotel_family: "4 Days 3 Nights Family Suite", feat_activity: "Guided Nature Tour",
+                promo_nature: "Nature Escape", feat_hotel_std: "4 Days 3 Nights Standard Room", feat_drink: "Welcome Drink",
+                deal_wedding: "Wedding Package", deal_wedding_desc: "Make your special day a beautiful memory in nature.",
+                deal_aurora: "Northern Lights", deal_aurora_desc: "Experience the most beautiful natural phenomenon of a lifetime.",
+                testi_title: "Our Favorite Travelers",
+                contact_title: "Address", contact_info: "Contact", contact_hours: "Office Hours",
+                mon: "Mon: 08.00 – 19.00", tue: "Tue: 08.00 – 17.00", wed: "Wed: 08.00 – 17.00", thu: "Thu: 08.00 – 19.00", fri: "Fri: 08.00 – 17.00",
+                form_name: "Full Name", form_tel: "Phone Number", form_package: "Interested Package", btn_confirm: "Confirm Booking"
+            }
+        };
+
+        // --- Theme Toggle ---
+        const themeBtn = document.getElementById('theme-btn');
+        const icon = themeBtn.querySelector('i');
+        const body = document.body;
+
+        // Load saved theme
+        if(localStorage.getItem('theme') === 'dark'){
+            body.setAttribute('data-theme', 'dark');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        themeBtn.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // --- Language Toggle ---
+        const langBtn = document.getElementById('lang-btn');
+        let curLang = 'th';
+
+        langBtn.addEventListener('click', () => {
+            curLang = curLang === 'th' ? 'en' : 'th';
+            langBtn.textContent = curLang.toUpperCase();
+            
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(langData[curLang][key]) {
+                    el.innerHTML = langData[curLang][key];
+                }
+            });
+        });
+
+        // --- Scroll Animation ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Navbar Scroll Effect ---
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- Modal System ---
+        const modal = document.getElementById('bookingModal');
+        const openBtns = document.querySelectorAll('.open-booking');
+        const closeBtn = document.querySelector('.close-modal');
+
+        openBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modal.classList.add('active');
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        window.addEventListener('click', (e) => {
+            if(e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(curLang === 'th' ? 'ขอบคุณสำหรับการจอง! เราจะติดต่อกลับโดยเร็วที่สุด' : 'Thank you for booking! We will contact you shortly.');
+            modal.classList.remove('active');
+        });
+
+    </script>
+</body>
+</html>
